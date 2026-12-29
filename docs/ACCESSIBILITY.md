@@ -1,0 +1,3 @@
+# Accessibility
+
+Native selects, checkboxes, text input, range and buttons support keyboard and touch. Fieldsets/legends identify transition targets and accepting flags; labels identify source state and symbol. State diagrams contain visible state labels, solid/dashed arrows and double rings; the exact transition controls, trace table and receipts provide textual alternatives. Selected trace row uses aria-current; the range value and current state are visible. Invalid draft status disables Apply while preserving applied state. Keyboard-focusable local table scroll prevents viewport overflow. No motion, flashing, remote fonts or audio. Browser tests cover representative viewports and reduced-motion settings, not formal accessibility certification.
