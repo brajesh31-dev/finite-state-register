@@ -1,0 +1,9 @@
+# Bounded deterministic automaton
+
+States A,B,C represented by integer0,1,2; alphabet binary0,1. State A start fixed. Six transition targets arranged by state-major order A0,A1,B0,B1,C0,C1. Each target must integer0..2; three accepting flags must Boolean. Both arrays must be dense own-entry arrays of exact lengths, rejecting sparse holes and null/undefined state. Word is a string of 0..6 binary characters. No signed numbers, pattern language, protocol, or other input alphabet.
+
+Trace starts with step0, empty symbol, null from, to0. For each symbol, update state using transitions[state*2+Number(symbol)], then record step, symbol, previous state and next. Acceptance is Boolean flag for the final state, including start A for empty word. Intermediate states may accept but only final state determines whole-word acceptance. Independent oracle builds a named-state transition map from the six targets and directly follows names through each word. All729 transition tables ×8 flag masks ×127 words are checked, covering740664 cases.
+
+State diagram uses 360×200 SVG with fixed three node centers x60,180,300 at y100. Each transition is a directed curved path or loop with actual source/target/symbol data attributes and arrowhead. Opposite directions use opposite lanes, symbols distinct curvature/dash pattern; crossing paths or overlapping labels do not create states. The trace table and transition controls are authoritative. Double circle marks acceptance and highlighted circle current selected trace step. Step slider is an applied viewer only, not a machine transition or input edit.
+
+Draft and applied snapshots clone both arrays. Invalid draft clears its graph/receipt and blocks Apply, leaving applied diagram and trace. Distinct valid Apply records history capped32 and sets step0; Undo restores previous snapshot, resets viewer; Reset clears all. No persistence.
