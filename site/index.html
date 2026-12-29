@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finite State Register — deterministic toy automata</title>
+<meta name="description" content="Explore a three-state deterministic finite automaton with editable transition table and exact binary-string trace.">
+<link rel="canonical" href="https://brajesh31-dev.github.io/finite-state-register/">
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./art/register.svg"></head>
+<body><a class="skip" href="#bench">Skip to state bench</a>
+<header><span>FINITE STATE / REGISTER</span><span>LANGUAGE STUDIES · PLATE 03</span></header>
+<main><section class="intro"><div><p class="label">THREE STATES / TWO SYMBOLS</p>
+<h1>Read a symbol.<br>Move a state.</h1>
+<p>Explore a tiny deterministic finite automaton over fictional binary strings. Edit six transitions, choose accepting states and inspect the exact trace from state A. No real protocol, network or security operation is modeled.</p></div>
+<img src="./art/register.svg" alt="Original three-state diagram illustration" width="180" height="120"></section>
+<div class="bench" id="bench"><section class="plate"><p class="label">APPLIED / STATE DIAGRAM</p>
+<svg id="graph" viewBox="0 0 360 200" role="img" aria-label="Applied state diagram"></svg>
+<p id="applied-receipt" class="receipt"></p>
+<label for="step">Trace position <output id="step-value">0</output></label><input id="step" type="range" min="0" max="3" step="1" value="0">
+<p id="step-receipt"></p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable trace table">
+<table><caption>Applied deterministic trace, starting before any symbol</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Read</th><th scope="col">From</th><th scope="col">To</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="label">DRAFT / STATE DIAGRAM</p><svg id="draft-graph" viewBox="0 0 360 200" role="img" aria-label="Draft state diagram"></svg>
+<p id="draft-receipt" class="receipt draft"></p><p id="draft-trace"></p>
+<p>Solid arrow reads 0; dashed arrow reads1. Double circles mark accepting states. The highlighted applied state follows the trace position control; acceptance is calculated only after all symbols.</p></section>
+<aside><p class="label">AUTOMATON CONTROL / DRAFT</p>
+<fieldset><legend>Transition targets (from, symbol)</legend><div id="transitions" class="transitions"></div></fieldset>
+<fieldset><legend>Accepting states</legend><div id="accept" class="accept"></div></fieldset>
+<label for="word">Binary string (0–6 symbols)</label><input id="word" type="text" maxlength="6" autocomplete="off" value="101">
+<p>Empty string is valid. Start state is fixed A. Invalid characters block Apply.</p>
+<div class="actions"><button id="apply">Apply</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<p id="status" role="status"></p><p>History: <span id="history">0</span></p>
+<h2>Study machines</h2><div class="presets" id="presets"></div>
+</aside></div>
+<section class="notes"><h2>Read the state trace</h2><p>Reference: <a href="https://www.cs.cornell.edu/courses/cs2800/2016sp/lectures/lec30-relations.html">Cornell finite automata introduction</a>. A deterministic automaton has one target for every state and symbol. Its acceptance result depends on whether the state after the last symbol is accepting. This bounded workbench observes only strings of up to six symbols.</p></section>
+</main><footer>Independent automata theory · fictional strings · no protocols or stored data</footer><script type="module" src="./app.mjs"></script></body></html>
