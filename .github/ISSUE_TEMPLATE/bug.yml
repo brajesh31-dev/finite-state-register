@@ -1,0 +1,16 @@
+name: Automaton trace or layout discrepancy
+description: Report reproducible toy finite-state behavior
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: machine
+    attributes:
+      label: Synthetic transition targets, accepting flags, binary word and draft/applied state
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Expected and actual trace, browser and viewport
+    validations:
+      required: true
